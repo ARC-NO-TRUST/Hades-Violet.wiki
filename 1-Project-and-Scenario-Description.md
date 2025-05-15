@@ -1,5 +1,3 @@
-# Project and Scenario Description
-
 Autonomous vehicles often struggle in non-standard traffic scenarios, such as during road-works or emergency situations where human officers manually direct traffic. This project aims to bridge that gap by designing a smart traffic gesture recognition system using embedded AI.
 
 In this system:
