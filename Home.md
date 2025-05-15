@@ -1,13 +1,14 @@
 # Hades - Violet
 
-**CSSE4011 – Advanced Embedded Systems Project**  
-**Semester 1, 2025**  
+## **CSSE4011 – Advanced Embedded Systems Project**  
+## **Semester 1, 2025**  
+
 **Team Members:**  
 - Hao Wu - 46129495  
 - Ryan Liu - 46936095  
 - Jiahong He - 47315389
 
-Welcome to the project wiki for *Hades - Violet*, a smart traffic gesture recognition system designed for autonomous vehicles operating in non-standard traffic scenarios.
+Welcome to the project wiki for **Hades - Violet**, a smart traffic gesture recognition system designed for autonomous vehicles operating in non-standard traffic scenarios.
 
 # 1 Project and Scenario Description
 
@@ -17,7 +18,7 @@ In this system:
 
 A traffic officer wears a Nordic Thingy:52, acting as the mobile node, transmitting accelerometer data via BLE.
 
-An Nvidia Jetson Xavier NX board is mounted on an autonomous vehicle (base node) and performs real-time gesture recognition using a camera, mmWave radar, and the received accelerometer data.
+A Raspberry Pi 4B board is mounted on an autonomous vehicle (base node) and performs real-time gesture recognition using a USB camera, mmWave radar, and the received accelerometer data.
 
 Recognised gestures (e.g. ”left”, ”right”, ”stop”, ”go forward”) and proximity data are sent over BLE to be viewed graphically on an M5Core2 display. This data is also sent to a Disco L475 IoT1 board that has a pan-tilt kit and speaker connected. The pan-tilt kit is used to simulate the vehicle’s movements based on the received gesture, while the speaker gives proximity alerts if the vehicle comes too close to the traffic officer.
 
@@ -69,9 +70,9 @@ Figure 2: Software Implementation Diagram
 
 The system integrates three primary sensors:
 
-• **Thingy:52 Accelerometer** — Provides 3-axis accelerometer readings. This data captures hand and arm movements of the traffic officer and is transmitted via BLE to the Jetson Xavier NX for gesture recognition.
+• **Thingy:52 Accelerometer** — Provides 3-axis accelerometer readings. This data captures hand and arm movements of the traffic officer and is transmitted via BLE to the Raspberry Pi 4B for gesture recognition.
 
-• **USB Camera** — Captures real-time visual input for gesture classification. Image frames are processed by the Jetson using a CNN-based model (MobileNetV2) to detect visual traffic control gestures.
+• **USB Camera** — Captures real-time visual input for gesture classification. Image frames are processed by the Raspberry Pi 4B using a CNN-based model (MobileNetV2) to detect visual traffic control gestures.
 
 • **AWR1843 mmWave Radar** — Measures the distance between the vehicle and the officer. This proximity data is used for safety alerts and to validate gesture context.
 
@@ -87,10 +88,10 @@ Sensor data is fused at the feature level using a Kalman Filter, allowing the sy
 # 6 Algorithm Schemes Used
 
 1. **Sensor Fusion with Kalman Filter**  
-This algorithm combines data from the Thingy:52 IMU (accelerometer), camera, and mmWave radar to enhance gesture recognition accuracy. A Kalman Filter is used to fuse and smooth motion and position estimates, improving reliability in the presence of sensor noise. The filtered IMU motion data is combined with visual input and distance readings to cross-validate gestures and reduce false detections in dynamic or low-visibility conditions.
+This algorithm combines data from the Thingy:52 IMU (accelerometer), USB camera, and mmWave radar to enhance gesture recognition accuracy. A Kalman Filter is used to fuse and smooth motion and position estimates, improving reliability in the presence of sensor noise. The filtered IMU motion data is combined with visual input and distance readings to cross-validate gestures and reduce false detections in dynamic or low-visibility conditions.
 
 2. **Machine Learning – Gesture Recognition**  
-The core model used is MobileNetV2, a lightweight Convolutional Neural Network (CNN) architecture optimized for embedded devices. Classifies visual hand gestures Stop, Turn Left, Turn Right, Go Forward based on camera input. MobileNetV2 is selected for its excellent balance between accuracy and computational efficiency, making it ideal for real-time inference using TensorRT on the Jetson Xavier NX.
+The core model used is MobileNetV2, a lightweight Convolutional Neural Network (CNN) architecture optimized for embedded devices. Classifies visual hand gestures Stop, Turn Left, Turn Right, Go Forward based on camera input. MobileNetV2 is selected for its excellent balance between accuracy and computational efficiency, making it ideal for real-time inference on the Raspberry Pi 4B.
 
 3. **PID Control – Pan/Tilt Servo Stabilization**  
 A Proportional-Integral-Derivative (PID) controller is used to smoothly adjust the tilt angle (and optionally pan). The input is the positional error between the expected and actual location of the traffic officer within the camera frame. The output is a corrective servo signal to maintain center alignment and reduce jitter or overshoot.
