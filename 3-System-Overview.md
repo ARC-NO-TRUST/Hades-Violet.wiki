@@ -6,7 +6,7 @@
 
 ### Equipment List
 
-| **Component**     | **Function**                                                                 |
+| **Equipment**     | **Function**                                                                 |
 |-------------------|------------------------------------------------------------------------------|
 | **Thingy:52**     | BLE sensor node providing 3-axis accelerometer data         |
 | **USB Camera**     | Captures images for gesture recognition and transmits to base node via UART   |
