@@ -10,13 +10,6 @@
 
 Welcome to the project wiki for **Hades - Violet**, a smart traffic gesture recognition system designed for autonomous vehicles operating in non-standard traffic scenarios.
 
-# 3 System Overview
-
-Figure 1: Hardware Architecture Diagram  
-Figure 2: Software Implementation Diagram
-
----
-
 # 4 Sensor Integration
 
 The system integrates three primary sensors:
