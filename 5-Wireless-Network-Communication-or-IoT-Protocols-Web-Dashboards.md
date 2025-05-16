@@ -19,7 +19,7 @@ The system includes the **Raspberry Pi 4B** acting as the central processing and
 
 All communication between devices uses lightweight and structured messages.
 
-### Web Dashboard Integration (Docker-Hosted)
+## Web Dashboard Integration (Docker-Hosted)
 The Grafana dashboard is hosted on the PC using Docker, alongside a Docker container for InfluxDB. Gesture recognition results and proximity data are streamed into InfluxDB from the Raspberry Pi over UART to the PC. Grafana is connected to this database using Docker’s internal networking and auto-refreshes every 5 seconds.
 
 The dashboard displays:
