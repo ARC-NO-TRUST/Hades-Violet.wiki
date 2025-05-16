@@ -25,3 +25,17 @@ For the proximity alert system done using the speaker and the M5Core2:
 A Grafana dashboard logs and displays gestures and proximity data for monitoring and analysis.
 
 This solution enhances safety for autonomous vehicles navigating zones with manual traffic control.
+
+## Gestures
+
+### Left
+<img width="169" alt="Left Command" src="https://github.com/user-attachments/assets/b73978ae-e667-4052-a4f6-988e484c026a" />
+
+### Right
+<img width="169" alt="Right Command" src="https://github.com/user-attachments/assets/cb65869f-f138-4d33-b41e-ffba7e5688b3" />
+
+### Go Forward
+<img width="165" alt="Go Forward Command" src="https://github.com/user-attachments/assets/42f3a443-6cd4-4ec4-8e26-d4b36d10c593" />
+
+### Stop
+<img width="166" alt="Stop Command" src="https://github.com/user-attachments/assets/48bbf663-522e-4542-b874-f41a65df54cb" />
