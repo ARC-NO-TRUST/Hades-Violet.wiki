@@ -2,13 +2,17 @@
 
 A Kalman Filter is used to fuse data from three sources: the Thingy:52’s accelerometer, the USB camera input, and the mmWave radar. The filter smooths and combines noisy sensor readings to produce a more reliable representation of gesture motion and proximity context. This is especially useful in real-world scenarios where movement may be fast or shaky.
 
-## Machine Learning – Gesture Recognition
+## Gesture Recognition – MediaPipe & OpenCV
 
-A Convolutional Neural Network (CNN) model is used to classify hand and body gestures captured by the USB Camera. The model architecture is based on MobileNetV2, which is lightweight and well-optimised for embedded and edge inference scenarios. The CNN is trained on gesture images (e.g., left, right, stop, go) and deployed on the Raspberry Pi 4B, where inference is performed on incoming frames. 
+Gesture recognition is implemented using the MediaPipe framework in combination with OpenCV. The system uses a USB camera to capture real-time video frames, which are processed using MediaPipe's hand and pose detection pipelines. Based on key landmark positions extracted from the frame, hand gestures such as "left", "right", "go", and "stop" are classified using simple geometric rules and spatial thresholds.
 
-- Model type: MobileNetV2
-- Input: JPEG image frame (downsampled for performance)
-- Output: Gesture (left, right, go, stop) + confidence score
+MediaPipe provides lightweight, efficient pose and hand tracking suitable for real-time inference on embedded systems like the Raspberry Pi 4B. OpenCV is used for camera capture, preprocessing, and visual overlay of tracking results.
+
+- Frameworks: MediaPipe + OpenCV
+- Input: Real-time image frames (captured from USB camera)
+- Processing: Landmark detection (hand and pose keypoints)
+- Output: Gesture label (left, right, go, stop)
+
 
 ## Proximity Alert Logic – Thresholding
 
