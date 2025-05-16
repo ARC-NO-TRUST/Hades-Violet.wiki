@@ -8,7 +8,9 @@
 - Jiahong He - 47315389
 
 ### A smart traffic gesture recognition system for autonomous vehicles
-Manual traffic control scenarios will be addressed by detecting hand gestures from a traffic officer using sensor data from a wearable Nordic Thingy:52. Accelerometer data will be fused with camera and mmWave radar input on a Raspberry Pi to classify gestures in real-time. Recognised gestures and proximity alerts will be displayed on an M5Core2 screen and executed on a pan-tilt servo system. A Grafana dashboard will visualise system output for monitoring and analysis.
+Welcome to the project wiki for **Hades - Violet**, a smart traffic gesture recognition system designed for autonomous vehicles operating in non-standard traffic scenarios.
+
+Manual traffic control scenarios will be addressed by detecting hand gestures from a traffic officer using sensor data from a wearable Nordic Thingy:52. Accelerometer data will be fused with camera and mmWave radar input on a Raspberry Pi to classify gestures in real-time using machine learning. Recognised gestures and proximity alerts will be displayed on an M5Core2, vehicle movements executed on a pan-tilt servo system, and a speaker used to provide proximity indication. A Grafana dashboard will visualise system output for monitoring and analysis.
 
 ## Team Member List and Roles
 
