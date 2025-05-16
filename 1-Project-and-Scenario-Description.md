@@ -18,11 +18,9 @@ For vehicle movement simulated using the pan-tilt kit and displayed on the M5Cor
 * If the interpreted gesture is **stop**, the tilt servo motor will tilt up to simulate the car pedal being released. The pan servo motor will also rotate until it is centred to simulate the car steering wheel returning to the centre point. The M5Core2 will display the text 'STOP'.
 
 For the proximity alert system done using the speaker and the M5Core2:
-* If the traffic officer is <2m from the mmWave radar, the speaker will play an audible buzz every 1s. 
-* If the traffic officer is <1m from the mmWave radar, the speaker will play an audible buzz every 0.5s.
-* If the traffic officer is <0.5m from the mmWave radar, the speaker will play an audible buzz every 0.2s.
-
-The M5Core2 will display three bars with green, yellow, and red colours to indicate each distance.
+* If the traffic officer is <2m from the mmWave radar, the speaker will play an audible buzz every 1s. The M5Core2 will display three green bars to visualise the distance.
+* If the traffic officer is <1m from the mmWave radar, the speaker will play an audible buzz every 0.5s. The M5Core2 will display three yellow bars to visualise the distance.
+* If the traffic officer is <0.5m from the mmWave radar, the speaker will play an audible buzz every 0.2s. The M5Core2 will display three red bars to visualise the distance.
 
 A Grafana dashboard logs and displays gestures and proximity data for monitoring and analysis.
 
