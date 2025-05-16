@@ -1,1 +1,2 @@
-![DIKW Plot](https://github.com/user-attachments/assets/ebb08208-9806-4b76-9bfb-c011eeed0178)
+
+![DIKW Plot](https://github.com/user-attachments/assets/b04841c8-c821-42bc-89e1-2b56a81245ee)
