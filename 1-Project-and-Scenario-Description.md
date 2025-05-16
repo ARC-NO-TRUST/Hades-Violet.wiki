@@ -28,14 +28,7 @@ This solution enhances safety for autonomous vehicles navigating zones with manu
 
 ## Gestures
 
-### Left
-<img width="169" alt="Left Command" src="https://github.com/user-attachments/assets/b73978ae-e667-4052-a4f6-988e484c026a" />
+| Left | Right | Go Forward | Stop |
+|------|-------|------------|------|
+| <img width="150" alt="Left Command" src="https://github.com/user-attachments/assets/b73978ae-e667-4052-a4f6-988e484c026a" /> | <img width="150" alt="Right Command" src="https://github.com/user-attachments/assets/cb65869f-f138-4d33-b41e-ffba7e5688b3" /> | <img width="150" alt="Go Forward Command" src="https://github.com/user-attachments/assets/42f3a443-6cd4-4ec4-8e26-d4b36d10c593" /> | <img width="150" alt="Stop Command" src="https://github.com/user-attachments/assets/48bbf663-522e-4542-b874-f41a65df54cb" /> |
 
-### Right
-<img width="169" alt="Right Command" src="https://github.com/user-attachments/assets/cb65869f-f138-4d33-b41e-ffba7e5688b3" />
-
-### Go Forward
-<img width="165" alt="Go Forward Command" src="https://github.com/user-attachments/assets/42f3a443-6cd4-4ec4-8e26-d4b36d10c593" />
-
-### Stop
-<img width="166" alt="Stop Command" src="https://github.com/user-attachments/assets/48bbf663-522e-4542-b874-f41a65df54cb" />
