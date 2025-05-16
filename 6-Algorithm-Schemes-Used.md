@@ -1,13 +1,19 @@
-1. **Sensor Fusion with Kalman Filter**  
-This algorithm combines data from the Thingy:52 IMU (accelerometer), USB camera, and mmWave radar to enhance gesture recognition accuracy. A Kalman Filter is used to fuse and smooth motion and position estimates, improving reliability in the presence of sensor noise. The filtered IMU motion data is combined with visual input and distance readings to cross-validate gestures and reduce false detections in dynamic or low-visibility conditions.
+## 1. Sensor Fusion – Kalman Filter
 
-2. **Machine Learning – Gesture Recognition**  
-The core model used is MobileNetV2, a lightweight Convolutional Neural Network (CNN) architecture optimized for embedded devices. Classifies visual hand gestures Stop, Turn Left, Turn Right, Go Forward based on camera input. MobileNetV2 is selected for its excellent balance between accuracy and computational efficiency, making it ideal for real-time inference on the Raspberry Pi 4B.
+A Kalman Filter is used to fuse data from three sources: the Thingy:52’s accelerometer, the USB camera input, and the mmWave radar. The filter smooths and combines noisy sensor readings to produce a more reliable representation of gesture motion and proximity context. This is especially useful in real-world scenarios where movement may be fast or shaky.
 
-3. **PID Control – Pan/Tilt Servo Stabilization**  
-A Proportional-Integral-Derivative (PID) controller is used to smoothly adjust the tilt angle (and optionally pan). The input is the positional error between the expected and actual location of the traffic officer within the camera frame. The output is a corrective servo signal to maintain center alignment and reduce jitter or overshoot.
+## 2. Machine Learning – Gesture Recognition
 
-4. **Proximity Alert Logic**  
-A simple rule-based thresholding algorithm is employed to monitor the distance between the vehicle and the traffic officer using the mmWave radar. If the measured distance drops below a safety threshold (e.g., 0.5 meters), the system triggers a proximity alert via an onboard speaker and M5Core2 display. This ensures immediate driver awareness and enhances system safety.
+A Convolutional Neural Network (CNN) model is used to classify hand and body gestures captured by the USB Camera. The model architecture is based on MobileNetV2, which is lightweight and well-optimised for embedded and edge inference scenarios. The CNN is trained on gesture images (e.g., left, right, stop, go) and deployed on the Raspberry Pi 4B, where inference is performed on incoming frames. 
 
----
+- Model type: MobileNetV2
+- Input: JPEG image frame (downsampled for performance)
+- Output: Gesture (left, right, go, stop) + confidence score
+
+## 3. Proximity Alert Logic – Thresholding
+
+A simple rule-based proximity alert system is implemented using distance readings from the mmWave radar. If the measured distance between the vehicle and the traffic officer drops below 2 meters, the system triggers a safety alert via the speaker and the M5Core2 display. This logic acts as a fail-safe to prevent collisions between the autonomous vehicle and the traffic officer.
+
+## 4. Servo Control – Gesture-to-Motion Mapping
+
+Each classified gesture is mapped to corresponding servo motor angles on the pan-tilt kit to simulate vehicle behaviour.
