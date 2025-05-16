@@ -15,9 +15,9 @@ The system includes the **Raspberry Pi 4B** acting as the central processing and
 | nRF52840 DK        | Servo Motors / Speaker  | PWM                          | Actuate based on interpreted gestures            |
 | nRF52840 DK        | M5Core2                 | Bluetooth Low Energy (BLE)   | Broadcast gesture and proximity data             |
 
-## Message Protocol Design
+## Message Protocol Diagram
 
-All communication between devices uses lightweight and structured messages.
+![Message Protocol drawio](https://github.com/user-attachments/assets/35e34e68-ac00-4118-99ee-f1543d94e0b8)
 
 ## Web Dashboard Integration (Docker-Hosted)
 The Grafana dashboard is hosted on the PC using Docker, alongside a Docker container for InfluxDB. Gesture recognition results and proximity data are streamed into InfluxDB from the Raspberry Pi over UART to the PC. Grafana is connected to this database using Docker’s internal networking and auto-refreshes every 5 seconds.
