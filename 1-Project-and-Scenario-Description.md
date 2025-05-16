@@ -8,18 +8,22 @@ A Raspberry Pi 4B board is mounted on an autonomous vehicle (base node) and perf
 
 Recognised gestures (e.g. ”left”, ”right”, ”stop”, ”go forward”) and proximity data are sent over BLE to be viewed graphically on an M5Core2 display. This data is also sent to a Disco L475 IoT1 board that has a pan-tilt kit and speaker connected. The pan-tilt kit is used to simulate the vehicle’s movements based on the received gesture, while the speaker gives proximity alerts if the vehicle comes too close to the traffic officer.
 
-For the pan-tilt kit:
+For vehicle movement simulated using the pan-tilt kit and displayed on the M5Core2:
+* If the interpreted gesture is **left**, the pan servo motor will rotate until it is facing to the left to simulate the car turning left. The tilt servo motor will tilt down to simulate the car pedal being pressed. The M5Core2 will display the text 'LEFT'.
 
-• If the interpreted gesture is **left**, the pan servo motor will rotate until it is facing to the left to simulate the car turning left. The tilt servo motor will tilt down to simulate the car pedal being pressed.
+* If the interpreted gesture is **right**, the pan servo motor will rotate until it is facing to the right to simulate the car turning right. The tilt servo motor will tilt down to simulate the car pedal being pressed. The M5Core2 will display the text 'RIGHT'.
 
-• If the interpreted gesture is **right**, the pan servo motor will rotate until it is facing to the right to simulate the car turning right. The tilt servo motor will tilt down to simulate the car pedal being pressed.
+* If the interpreted gesture is **go forward**, the tilt servo motor will tilt down to simulate the car pedal being pressed. The pan servo motor will also rotate until it is centred to simulate the car steering wheel returning to the centre point. The M5Core2 will display the text 'GO'.
 
-• If the interpreted gesture is **go forward**, the tilt servo motor will tilt down to simulate the car pedal being pressed. The pan servo motor will also rotate until it is centred to simulate the car steering wheel returning to the centre point.
+* If the interpreted gesture is **stop**, the tilt servo motor will tilt up to simulate the car pedal being released. The pan servo motor will also rotate until it is centred to simulate the car steering wheel returning to the centre point. The M5Core2 will display the text 'STOP'.
 
-• If the interpreted gesture is **stop**, the tilt servo motor will tilt up to simulate the car pedal being released. The pan servo motor will also rotate until it is centred to simulate the car steering wheel returning to the centre point.
+For the proximity alert system done using the speaker and the M5Core2:
+* If the traffic officer is <2m from the mmWave radar, the speaker will play an audible buzz every 1s. 
+* If the traffic officer is <1m from the mmWave radar, the speaker will play an audible buzz every 0.5s.
+* If the traffic officer is <0.5m from the mmWave radar, the speaker will play an audible buzz every 0.2s.
+
+The M5Core2 will display three bars with green, yellow, and red colours to indicate each distance.
 
 A Grafana dashboard logs and displays gestures and proximity data for monitoring and analysis.
 
 This solution enhances safety for autonomous vehicles navigating zones with manual traffic control.
-
----
