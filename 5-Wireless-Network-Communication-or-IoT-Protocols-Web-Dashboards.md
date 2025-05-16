@@ -1,8 +1,8 @@
-### Network Topology
+## Network Topology
 
 The system includes the **Raspberry Pi 4B** acting as the central processing and communication hub. Peripheral sensor nodes — such as the Thingy:52, USB Camera, and mmWave radar — transmit their data to the Pi for AI inference. Actuation nodes like the nRF52840 DK and M5Core2 receive gesture outputs and visual feedback via BLE. Web dashboard data is logged locally and visualised through Grafana.
 
-### Communication Protocols
+## Communication Protocols
 
 | **Source**         | **Destination**       | **Protocol**                 | **Purpose**                                      |
 |--------------------|------------------------|------------------------------|--------------------------------------------------|
