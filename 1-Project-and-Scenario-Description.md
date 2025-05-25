@@ -4,7 +4,7 @@ In this system:
 
 A traffic officer wears a Nordic Thingy:52, acting as the mobile node, transmitting accelerometer data via BLE.
 
-A Raspberry Pi 4B board is mounted on an autonomous vehicle (base node) and performs real-time gesture recognition using a USB camera, mmWave radar, and the received accelerometer data.
+A Raspberry Pi 4B board is mounted on an autonomous vehicle (base node) and performs real-time gesture recognition using an ESP32-CAM, ultrasonic sensor, and the received accelerometer data.
 
 Recognised gestures (e.g. ”left”, ”right”, ”stop”, ”go forward”) and proximity data are sent over BLE to be viewed graphically on an M5Core2 display. This data is also sent to an nrf52840dk board that has a pan-tilt kit and speaker connected. The pan-tilt kit is used to simulate the vehicle’s movements based on the received gesture, while the speaker gives proximity alerts if the vehicle comes too close to the traffic officer.
 
@@ -18,9 +18,9 @@ For vehicle movement simulated using the pan-tilt kit and displayed on the M5Cor
 * If the interpreted gesture is **stop**, the tilt servo motor will tilt up to simulate the car pedal being released. The pan servo motor will also rotate until it is centred to simulate the car steering wheel returning to the centre point. The M5Core2 will display the text 'STOP'.
 
 For the proximity alert system done using the speaker and the M5Core2:
-* If the traffic officer is <2m from the mmWave radar, the speaker will play an audible buzz every 1s. The M5Core2 will display three green bars to visualise the distance.
-* If the traffic officer is <1m from the mmWave radar, the speaker will play an audible buzz every 0.5s. The M5Core2 will display three yellow bars to visualise the distance.
-* If the traffic officer is <0.5m from the mmWave radar, the speaker will play an audible buzz every 0.2s. The M5Core2 will display three red bars to visualise the distance.
+* If the traffic officer is <2m from the ultrasonic sensor, the speaker will play an audible buzz every 1s. The M5Core2 will display three green bars to visualise the distance.
+* If the traffic officer is <1m from the ultrasonic sensor, the speaker will play an audible buzz every 0.5s. The M5Core2 will display three yellow bars to visualise the distance.
+* If the traffic officer is <0.5m from the ultrasonic sensor, the speaker will play an audible buzz every 0.2s. The M5Core2 will display three red bars to visualise the distance.
 
 A Grafana dashboard logs and displays gestures and proximity data for monitoring and analysis.
 
