@@ -1,6 +1,6 @@
 ## Sensor Fusion – Kalman Filter
 
-A Kalman Filter is used to fuse data from three sources: the Thingy:52’s accelerometer, the USB camera input, and the mmWave radar. The filter smooths and combines noisy sensor readings to produce a more reliable representation of gesture motion and proximity context. This is especially useful in real-world scenarios where movement may be fast or shaky.
+A Kalman Filter is used to fuse data from three sources: the Thingy:52’s accelerometer, the ESP32-CAM input, and the ultrasonic sensor. The filter smooths and combines noisy sensor readings to produce a more reliable representation of gesture motion and proximity context. This is especially useful in real-world scenarios where movement may be fast or shaky.
 
 ## Gesture Recognition – MediaPipe & OpenCV
 
@@ -16,7 +16,7 @@ MediaPipe provides lightweight, efficient pose and hand tracking suitable for re
 
 ## Proximity Alert Logic – Thresholding
 
-A simple rule-based proximity alert system is implemented using distance readings from the mmWave radar. If the measured distance between the vehicle and the traffic officer drops below 2 meters, the system triggers a safety alert via the speaker and the M5Core2 display. This logic acts as a fail-safe to prevent collisions between the autonomous vehicle and the traffic officer.
+A simple rule-based proximity alert system is implemented using distance readings from the ESP32-CAM. If the measured distance between the vehicle and the traffic officer drops below 2 meters, the system triggers a safety alert via the speaker and the M5Core2 display. This logic acts as a fail-safe to prevent collisions between the autonomous vehicle and the traffic officer.
 
 ## Servo Control – Gesture-to-Motion Mapping
 
