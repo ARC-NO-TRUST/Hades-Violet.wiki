@@ -1,5 +1,5 @@
 ### Hardware Architecture Diagram
-![Hardware Architecture Diagram drawio (4)](https://github.com/user-attachments/assets/771a731c-837f-478e-b199-767c24cf1243)
+![Hardware Architecture Diagram drawio (10)](https://github.com/user-attachments/assets/659e568d-4154-4545-8f31-41e7f8b3b878)
 
 ### Software Implementation Diagram
 
@@ -32,11 +32,12 @@
 
 | **Equipment**     | **Function**                                                                 |
 |-------------------|------------------------------------------------------------------------------|
-| **Thingy:52**     | BLE sensor node providing 3-axis accelerometer data         |
+| **Thingy:52**     | Mobile node providing 3-axis accelerometer data from LIS2DH12 accelerometer        |
 | **ESP32-CAM**     | Captures images for gesture recognition and transmits to base node   |
-| **nRF52840 DK**   | BLE node that hosts pan-tilt kit and speaker        |
-| **Raspberry Pi 4B** | Central controller and AI inference engine (runs gesture recognition model) |
+| **nRF52840 DK x2**   | Ultrasonic node providing ultrasonic data from HC-SR04 ultrasonic sensor, and actuators node controlling pan-tilt kits, PAM8302 analog speaker, and Grove Chainable RGB LED         |
+| **Raspberry Pi 4B** | Base node and central controller - runs gesture recognition model and PID controller |
 | **HC-SR04 Ultrasonic Sensor**  | Measures proximity of the officer for safety alerts                          |
-| **Servo Motors (Pan/Tilt Kit)** | Simulates vehicle steering and movement using PWM control     |
+| **Pan-Tilt Kit x2** | One simulates vehicle steering and movement, the other centres camera and ultrasonic sensor     |
 | **PAM8302 Analog Speaker** | Provides proximity alert sound when vehicle is too close                     |
+| **Grove Chainable RGB LED** | Provides visual indication of the received gesture                     |
 | **M5Core2**       | Displays gesture classification result and distance alert graphically over BLE           |
