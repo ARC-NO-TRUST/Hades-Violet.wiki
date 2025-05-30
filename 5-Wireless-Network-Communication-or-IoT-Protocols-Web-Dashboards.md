@@ -11,7 +11,7 @@ The system includes the **Raspberry Pi 4B** acting as the base node and the cent
 | nRF52840dk (ultrasonic node) | Raspberry Pi 4B         | Bluetooth Low Energy (BLE)   | Provide proximity data from ultrasonic sensor            |
 | Raspberry Pi 4B         | M5Core2                      | Bluetooth Low Energy (BLE)   | Transmit gesture and proximity data                      |
 | Raspberry Pi 4B         | nRF52840 DK (actuators node) | Bluetooth Low Energy (BLE)   | Send gesture result and proximity data to actuators      |
-| Raspberry Pi 4B         | `bridge.js` (Node.js script) | MQTT                         | Transmit gesture and distance data                       |
+| Raspberry Pi 4B         | `bridge.js` (Node.js script on PC) | MQTT                         | Transmit gesture and distance data                       |
 | `bridge.js`             | InfluxDB (Docker)            | HTTP                         | Log gesture and distance data                            |
 | Grafana (Docker)        | InfluxDB (Docker)            | Internal Docker networking   | Visualise data using Flux queries                        |
 | PC        | nRF52840 DK (actuators node)            | UART  | Send shell/logging commands                        |
