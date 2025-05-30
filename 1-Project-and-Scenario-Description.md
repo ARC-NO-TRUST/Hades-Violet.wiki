@@ -1,34 +1,68 @@
-Autonomous vehicles often struggle in non-standard traffic scenarios, such as during road-works or emergency situations where human officers manually direct traffic. This project aims to bridge that gap by designing a smart traffic gesture recognition system using embedded AI.
+Autonomous vehicles often struggle in non-standard traffic scenarios, such as during road-works or emergency situations where human officers manually direct traffic. This project aims to address this by designing a smart traffic gesture recognition system using embedded AI.
 
 In this system:
 
-A traffic officer wears a Nordic Thingy:52, acting as the mobile node, transmitting accelerometer data via BLE.
+* A traffic officer wears a Nordic Thingy:52 (**mobile node**) transmitting accelerometer data via BLE to the base node.
+* An nrf52840dk board with an ultrasonic sensor connected (**ultrasonic node**) sends proximity data via BLE to the base node to monitor the distance between the autonomous vehicle and the traffic officer.
+* A Raspberry Pi 4B board is mounted on an autonomous vehicle (**base node**) and performs real-time gesture recognition using embedded AI by using data from an ESP32-CAM, ultrasonic sensor, and accelerometer.
+* Recognised gestures (`left`, `right`, `stop`, `go`) and proximity data are sent over BLE to be viewed graphically on an M5Core2 display. This data is also sent to an nrf52840dk board (**actuator node**) that has two pan-tilt kits, a speaker, and a Grove Chainable RGB LED connected. One pan-tilt kit is used to simulate the vehicle’s movements based on the received gesture, while the speaker gives proximity alerts if the vehicle comes too close to the traffic officer. The RGB LED is used to provide a visual indication of the received gesture. 
+* The ESP32-CAM and the ultrasonic sensor are mounted on the second pan-tilt kit. A PID controller was used to ensure the traffic officer is always centred in the camera frame to process gestures and provide distance measurements.
+* A Grafana dashboard displays gestures and proximity data for monitoring and analysis.
 
-A Raspberry Pi 4B board is mounted on an autonomous vehicle (base node) and performs real-time gesture recognition using an ESP32-CAM, ultrasonic sensor, and the received accelerometer data.
+### Vehicle Movement & Display Response
+| **Gesture**     | **Motor Pan-Tilt Servo Action**                          | **M5Core2 Display Text** | **RGB LED Action**                   |
+|------------------|-----------------------------------------------------|----------------------|----------------------------------------|
+| **Left**        | Pan: Turn left, Tilt: Tilt down (simulates pedal pressed)     | `LEFT`              | Blinking yellow (simulates turn signal)       |
+| **Right**       | Pan: Turn right, Tilt: Tilt down (simulates pedal pressed)    | `RIGHT`             | Blinking blue (simulates turn signal)         |
+| **Go**  | Pan: Center, Tilt: Tilt down (simulates pedal pressed)    | `GO FORWARD`        | Solid green                         |
+| **Stop**        | Pan: Center, Tilt: Tilt up (simulates pedal released)   | `STOP`              | Solid red                           |
 
-Recognised gestures (e.g. ”left”, ”right”, ”stop”, ”go forward”) and proximity data are sent over BLE to be viewed graphically on an M5Core2 display. This data is also sent to an nrf52840dk board that has a pan-tilt kit and speaker connected. The pan-tilt kit is used to simulate the vehicle’s movements based on the received gesture, while the speaker gives proximity alerts if the vehicle comes too close to the traffic officer.
+### Proximity Alert System
 
-For vehicle movement simulated using the pan-tilt kit and displayed on the M5Core2:
-* If the interpreted gesture is **left**, the pan servo motor will rotate until it is facing to the left to simulate the car turning left. The tilt servo motor will tilt down to simulate the car pedal being pressed. The M5Core2 will display the text 'LEFT'.
+| **Distance to Officer** | **Speaker Output**       | **M5Core2 Display**       |
+|--------------------------|---------------------------|-----------------------------|
+| `< 2.0 m`               | Buzz every 1.0 s      | Shows exact distance       |
+| `< 1.0 m`               | Buzz every 0.5 s      | Shows exact distance       |
+| `< 0.5 m`               | Buzz every 0.2 s      | Shows exact distance       |
 
-* If the interpreted gesture is **right**, the pan servo motor will rotate until it is facing to the right to simulate the car turning right. The tilt servo motor will tilt down to simulate the car pedal being pressed. The M5Core2 will display the text 'RIGHT'.
+### Shell & File Logging Commands
+The following shell commands can be used to log gesture and proximity data, and control the actuators:
+- `simulate <gesture> <distance>`
+  - Simulate gesture and proximity to view the output on the actuators
+  - e.g. `simulate go 1.2`
 
-* If the interpreted gesture is **go forward**, the tilt servo motor will tilt down to simulate the car pedal being pressed. The pan servo motor will also rotate until it is centred to simulate the car steering wheel returning to the centre point. The M5Core2 will display the text 'GO'.
+- `pt <cam|motor> <args>`
+  - Manual camera pan-tilt servo motor control
+    - `pt cam pan <left|right|center>`
+    - `pt cam tilt <up|down|center>`
+  - Simulate the motor pan-tilt kit gesture response
+    - `pt motor <go|stop|left|right>`
 
-* If the interpreted gesture is **stop**, the tilt servo motor will tilt up to simulate the car pedal being released. The pan servo motor will also rotate until it is centred to simulate the car steering wheel returning to the centre point. The M5Core2 will display the text 'STOP'.
+- `tone <off|on|volume <int>|distance <float>`
+  - Control proximity alerts with adjustable volume and on/off control
+  - Simulate a speaker response to a given distance
+  - e.g. `tone volume 800`, `tone distance 1.5`, `tone off`
 
-For the proximity alert system done using the speaker and the M5Core2:
-* If the traffic officer is <2m from the ultrasonic sensor, the speaker will play an audible buzz every 1s. The M5Core2 will display three green bars to visualise the distance.
-* If the traffic officer is <1m from the ultrasonic sensor, the speaker will play an audible buzz every 0.5s. The M5Core2 will display three yellow bars to visualise the distance.
-* If the traffic officer is <0.5m from the ultrasonic sensor, the speaker will play an audible buzz every 0.2s. The M5Core2 will display three red bars to visualise the distance.
+- `log_start / log_stop`
+  - Enable or disable automatic logging of gesture and distance to file `log.txt`
 
-A Grafana dashboard logs and displays gestures and proximity data for monitoring and analysis.
+- `log_read <filename>`
+  - Read log file from `/lfs` filesystem
 
-This solution enhances safety for autonomous vehicles navigating zones with manual traffic control.
+- `log_write <filename> <text>`
+  - Manually write a new log entry
+
+- `log_list`
+  - Show all log files on device
+
+- `log_rm <filename>`
+  - Delete a file from `/lfs`
+
 
 ## Gestures
 
 | Left | Right | Go Forward | Stop |
 |------|-------|------------|------|
-| <img width="150" alt="Left Command" src="https://github.com/user-attachments/assets/b73978ae-e667-4052-a4f6-988e484c026a" /> | <img width="150" alt="Right Command" src="https://github.com/user-attachments/assets/cb65869f-f138-4d33-b41e-ffba7e5688b3" /> | <img width="150" alt="Go Forward Command" src="https://github.com/user-attachments/assets/42f3a443-6cd4-4ec4-8e26-d4b36d10c593" /> | <img width="150" alt="Stop Command" src="https://github.com/user-attachments/assets/48bbf663-522e-4542-b874-f41a65df54cb" /> |
+| <img width="150" alt="Left Command" src="https://github.com/user-attachments/assets/b73978ae-e667-4052-a4f6-988e484c026a" /> | <img width="150" alt="Right Command" src="https://github.com/user-attachments/assets/cb65869f-f138-4d33-b41e-ffba7e5688b3" /> | <img width="150" alt="Go Forward Command" src="https://github.com/user-attachments/assets/42f3a443-6cd4-4ec4-8e26-d4b36d10c593" /> | <img width="150" alt="Stop" src="https://github.com/user-attachments/assets/2cad7db1-3d1d-4c61-ae3f-a8014f7891e4" /> |
+
 
