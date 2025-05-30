@@ -18,7 +18,7 @@ The system includes the **Raspberry Pi 4B** acting as the base node and the cent
 
 ## Message Protocol Diagram
 
-![Message Protocol drawio](https://github.com/user-attachments/assets/35e34e68-ac00-4118-99ee-f1543d94e0b8)
+![Message Protocol (1) drawio](https://github.com/user-attachments/assets/0bbb3d0b-7d73-41e6-8e6f-d224bc4867c5)
 
 ## Web Dashboard Integration (Docker-Hosted)
 
